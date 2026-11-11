@@ -16,3 +16,5 @@ acessando_PEB:
     mov r12, [rbx + 0 + 0x20]
 
     mov r12, [rbx + 0x20]
+
+    
