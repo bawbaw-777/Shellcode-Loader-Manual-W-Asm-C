@@ -23,7 +23,13 @@ typedef struct STRUCT_TEB64{
     PVOID handle_rpc_ativo;
     PVOID ptr_storage_threadlocal;
     __PTR__PPEB64 env_block_proc;
-    
+    ULONG last_error_val;
+    ULONG cont_of_owned_crit_sec;
+    PVOID csrclient_thread;
+    PVOID win32threadinfo;
+    ULONG user32reserved[26];
+    ULONG userReservado[5];
+    PVOID reservadosystem[54];
     
 }TEB_STRUCT, *__PTR_TEB64;
 
