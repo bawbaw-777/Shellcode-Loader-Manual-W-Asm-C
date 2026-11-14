@@ -16,6 +16,12 @@ typedef struct PEB64_BLOCK{
     PVOID64 param_proc;
 }PEB64, *__PTR__PPEB64;
 
+typedef struct TEB_GDI_BATCH64{
+    ULONG offset;
+    ULONGLONG HDC;
+    ULONG buff[310];
+}GDI_TEB64, *__PTR__GDI_TEB64;
+
 typedef struct STRUCT_TEB64{
     NT_TIB64 NtTib;
     PVOID ptr_env;
@@ -30,6 +36,11 @@ typedef struct STRUCT_TEB64{
     ULONG user32reserved[26];
     ULONG userReservado[5];
     PVOID reservadosystem[54];
+    LONG codeexecao;
+    PVOID activatecontext_ptr;
+    BYTE saprebyte1[24];
+    PVOID tcfscontext;
+    __PTR__GDI_TEB64 gdi_teb;
     
 }TEB_STRUCT, *__PTR_TEB64;
 
