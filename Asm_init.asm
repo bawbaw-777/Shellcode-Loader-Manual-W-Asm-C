@@ -17,6 +17,6 @@ acessando_PEB:
     mov edx, [r12 + 0x3C]
     lea rdx, [rdx + r12]
 
-
-
+    xor rcx, rcx
+    mov esi, [edx + 0x20]       ;agora esi vira o RVA do AddressOfNames
     
