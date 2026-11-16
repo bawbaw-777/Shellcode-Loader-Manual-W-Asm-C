@@ -72,4 +72,15 @@ typedef struct STRUCT_TEB64{
     ULONG harderrormode;    
 }TEB_STRUCT, *__PTR_TEB64;
 
+typedef struct peb_estrutura{
+    BYTE inheritendereco_espaco;
+    BYTE readfileimgexecptions;
+    BYTE sendo_debuggado;
+    BYTE campo_bit;
+    ULONG padding0;
+    PVOID mutante;
+    PVOID imgbase_endereco;
+    PVOID loader;
+}PEB64STRCT2, *__PTR__PEB64__;
+
 
