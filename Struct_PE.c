@@ -22,6 +22,12 @@ typedef struct TEB_GDI_BATCH64{
     ULONG buff[310];
 }GDI_TEB64, *__PTR__GDI_TEB64;
 
+typedef struct string_unicode{
+    ULONG length;
+    ULONG taman_max;
+    PWSTR buffer;
+}UNICODE_STRING, *__PTR__UNICODE_STRING;
+
 typedef struct STRUCT_TEB64{
     NT_TIB64 NtTib;
     PVOID ptr_env;
@@ -41,7 +47,29 @@ typedef struct STRUCT_TEB64{
     BYTE saprebyte1[24];
     PVOID tcfscontext;
     __PTR__GDI_TEB64 gdi_teb;
-    
+    CLIENT_ID64 client_real;
+    PVOID fdi_cachedprocesshandle;
+    ULONG fdiclient_PID;
+    ULONG fdiclient_TID;
+    PVOID gdi_thread_localinf;
+    ULONGLONG win_32clien_inf[62];
+    PVOID gldispatch[233];
+    PVOID glreserved1[29];
+    PVOID section_inf;
+    PVOID glsection;
+    PVOID glyabela;
+    PVOID glcurrentBC;
+    PVOID gl_contexto;
+    ULONG last_stat_val;
+    UNICODE_STRING unicode_statico_str;
+    WCHAR buffer_statico_unicOde;
+    PVOID deallocation;
+    PVOID tlslots[64];
+    LIST_ENTRY tlslist;
+    PVOID vdm;
+    PVOID reservedprant;
+    PVOID dbg_Ssreserved;
+    ULONG harderrormode;    
 }TEB_STRUCT, *__PTR_TEB64;
 
 
