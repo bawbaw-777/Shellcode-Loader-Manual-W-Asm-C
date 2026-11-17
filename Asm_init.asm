@@ -14,9 +14,14 @@ acessando_PEB:
 
     mov r12, [rbx + 0x20]       ;neste ponto, basicamente tem o enderoço base do kernel32
 
-    mov edx, [r12 + 0x3C]
+    mov edx, [r12 + 0x3C]       ;indo até o offset lfnew
     lea rdx, [rdx + r12]
 
     xor rcx, rcx
-    mov esi, [edx + 0x20]       ;agora esi vira o RVA do AddressOfNames
+    mov cl, 0x88       ;agora esi vira o RVA do AddressOfNames
+    mov edx, [rdx + rcx]
+    lea rdx, [rdx + r12]
+
+    
+
     
