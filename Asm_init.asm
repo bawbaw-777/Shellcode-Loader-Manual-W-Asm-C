@@ -18,10 +18,11 @@ acessando_PEB:
     lea rdx, [rdx + r12]
 
     xor rcx, rcx
-    mov cl, 0x88       ;agora esi vira o RVA do AddressOfNames
-    mov edx, [rdx + rcx]
-    lea rdx, [rdx + r12]
+    mov cl, 0x88
+    mov edx, [rdx + rcx]        ;RVA do export table
+    lea rdx, [rdx + r12]        ;VA do export table
 
-    
+    mov esi, [rdx + 0x20]
+    lea esi, [rsi + r12]
 
     

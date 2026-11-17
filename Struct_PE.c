@@ -3,6 +3,10 @@
 #include <stdlib.h>
 #include <windows.h>
 
+//aqui contém estruturas importantes sobre a arquitetura do windows, indo desde as structs do TEB ao PEB
+//esta parte apenas é uma ilustração, não afeta e altera em nada o odigo principal em asm x64
+//feito apenas para entender por onde eu passo nos offsets do asm x64
+
 typedef struct ID_CLIENT64{
     unsigned long long processo_unico;
     unsigned long long thread_unico;
