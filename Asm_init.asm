@@ -23,6 +23,6 @@ acessando_PEB:
     lea rdx, [rdx + r12]        ;VA do export table
 
     mov esi, [rdx + 0x20]
-    lea esi, [rsi + r12]
+    lea rsi, [rsi + r12]
 
     
