@@ -25,4 +25,26 @@ acessando_PEB:
     mov esi, [rdx + 0x20]
     lea rsi, [rsi + r12]
 
+    xor rcx, rcx
+    pegar_prox:
+        mov eax, [rsi + rcx * 4]        ;pega o RVA do nome no indice rcx
+        add rax, r12        ;converter o RVA para o endereço atual
+
+        cmp dword [rax], 0x456e6957
+        jnz prox
+        cmo word [rax + 4],  0x6578
+        jnz prox
+        cmp byte [rax + 6], 0x63
+        jnz prox
+        jmp achado
+
+
+        prox:
+            inc rcx
+            jmp pegar_prox
+            achado:
+                mov esi, [rdx + 0x24]
+                add rsi, r12
+                movzx ecx, word [rsi + rcx * 2]
+
     
