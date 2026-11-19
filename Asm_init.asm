@@ -22,7 +22,7 @@ start:
         mov edx, [r12 + 0x3C]       ;indo até o offset lfnew
         lea rdx, [rdx + r12]
 
-        xor rcx, rcx
+        xor ecx, ecx
         mov cl, 0x88
         mov edx, [rdx + rcx]        ;RVA do export table
         lea rdx, [rdx + r12]        ;VA do export table
