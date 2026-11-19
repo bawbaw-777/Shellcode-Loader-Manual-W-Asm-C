@@ -60,5 +60,9 @@ acessando_PEB:
                 push 0x6578652e
                 push 0x636c6163
 
-                
+                mov rcx, rsp
+                xor rdx, rdx
+                inc rdx
+
+                call r13
 
