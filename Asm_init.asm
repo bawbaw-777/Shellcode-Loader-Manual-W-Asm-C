@@ -43,8 +43,22 @@ acessando_PEB:
             inc rcx
             jmp pegar_prox
             achado:
-                mov esi, [rdx + 0x24]
-                add rsi, r12
+                mov esi, [rdx + 0x24]       aqui é o offset do AddressOfNameOrdinals
+                add rsi, r12        ;converte o rva pra um Va -> rsi = AddressOfNameOrdinals[0]
                 movzx ecx, word [rsi + rcx * 2]
 
-    
+                mov esi, [rdx + 0x1c]       ;endereço do AddressOfFunctions 
+                movsxd rsi, esi
+                add rsi, r12        ;converte o RVA em VA, seria algo como = &FunctionAddresses[0] em C
+
+                mov eax, [rsi + rcx * 4]        ;pegar o RVA usando o ordinal indice
+                movsxd r13, eax
+                add r13, r12
+
+                sub rsp, 40
+
+                push 0x6578652e
+                push 0x636c6163
+
+                
+
