@@ -48,7 +48,7 @@ start:
                 inc rcx
                 jmp pegar_prox
             achado:
-                mov esi, [rdx + 0x24]       aqui é o offset do AddressOfNameOrdinals
+                mov esi, [rdx + 0x24]       ;aqui é o offset do AddressOfNameOrdinals
                 add rsi, r12        ;converte o rva pra um Va -> rsi = AddressOfNameOrdinals[0]
                 movzx ecx, word [rsi + rcx * 2]
 
