@@ -37,7 +37,7 @@ start:
 
             cmp dword [rax], 0x456e6957
             jnz prox
-            cmo word [rax + 4],  0x6578
+            cmp word [rax + 4],  0x6578
             jnz prox
             cmp byte [rax + 6], 0x63
             jnz prox
