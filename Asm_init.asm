@@ -8,8 +8,8 @@ start:
     acessando_PEB:
         xor rcx, rcx
 
-        mov rbx, gs:[0x00]
-        mov rbx, gs:[0x60]
+        mov rbx, gs:[0x00]      ;TEB ESTRUTURA
+        mov rbx, gs:[0x60]      ;PEB ESTRUTURA
 
         mov rbx, [rbx + 0x18]
         mov rbx, [rbx + 0x20]
