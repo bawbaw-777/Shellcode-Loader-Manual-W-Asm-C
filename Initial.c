@@ -29,6 +29,12 @@ void sla_fc(void){
                 BOOL cond = Process32NextW(criacao, &struct_process);
 
                 if (cond == TRUE){
+                    pid = struct_process.th32ProcessID;
+
+                    printf("este é o PID atual -- %lu \n", pid);
+                }else{
+                    printf("Este é o ultimo PID %lu \n", pid);
+                    break;
                     
                 }
             }
