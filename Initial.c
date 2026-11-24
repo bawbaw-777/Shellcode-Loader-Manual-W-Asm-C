@@ -21,14 +21,18 @@ void sla_fc(void){
 
         BOOL prim_proc = Process32FirstW(criacao, &struct_process);
 
-        if 
+        if (prim_proc == FALSE){
+            printf("Deu ruim no primeiro prcesso %lu \n", GetLastError());
+        }else{
 
-        for (DWORD pid = init_pid; init_pid>=struct_process.th32ProcessID; pid++){
-            BOOL cond = Process32NextW(criacao, &struct_process);
+            for (DWORD pid = init_pid; init_pid>=struct_process.th32ProcessID; pid++){
+                BOOL cond = Process32NextW(criacao, &struct_process);
 
-            if (cond == TRUE){
-                
+                if (cond == TRUE){
+                    
+                }
             }
+        
         }
 
      }
