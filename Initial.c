@@ -13,12 +13,24 @@ void sla_fc(void){
     DWORD init_pid = 0;
     PROCESSENTRY32W struct_process;
 
-    HANDLE criacao = CreateToolhelp32Snapshot(permissao, init_pid);
+    HANDLE criacao = CreateToolhelp32Snapshot(flags, init_pid);
 
-    for (DWORD pid = init_pid; init_pid>=struct_process.th32ProcessID; pid++){
-        BOOL cond = Process32NextW(criacao, &struct_process)
-    }
+    if (criacao == INVALID_HANDLE_VALUE){
+        printf("Acontecey merdas %lu \n", GetLastError());
+    }else{
 
+        BOOL prim_proc = Process32FirstW(criacao, &struct_process);
 
+        if 
+
+        for (DWORD pid = init_pid; init_pid>=struct_process.th32ProcessID; pid++){
+            BOOL cond = Process32NextW(criacao, &struct_process);
+
+            if (cond == TRUE){
+                
+            }
+        }
+
+     }
 
 }
