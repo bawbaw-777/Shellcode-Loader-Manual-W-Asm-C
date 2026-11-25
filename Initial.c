@@ -31,13 +31,17 @@ void sla_fc(void){
                 if (cond == TRUE){
                     pid = struct_process.th32ProcessID;
 
-                    printf("este é o PID atual -- %lu \n", pid);
+                    init_pid = pid;
+
+                    printf("este é o PID atual -- %lu \n", init_pid);
                 }else{
-                    printf("Este é o ultimo PID %lu \n", pid);
+                    printf("Este é o ultimo PID %lu \n", init_pid);
                     break;
                     
                 }
             }
+
+            HANDLE Abr_proc = OpenProcess(permissao, TRUE, init_pid);
         
         }
 
