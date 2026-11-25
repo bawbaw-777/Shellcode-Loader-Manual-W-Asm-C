@@ -42,6 +42,14 @@ void sla_fc(void){
             }
 
             HANDLE Abr_proc = OpenProcess(permissao, TRUE, init_pid);
+
+            if (Abr_proc == NULL){
+                printf("Erro ao abrir  processo %lu \n", GetLastError());
+            }else{
+                printf("abertura feita \n");
+
+                VirtualAllocEx(Abr_proc,NULL,  );
+            }
         
         }
 
