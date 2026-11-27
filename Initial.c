@@ -12,6 +12,9 @@ void sla_fc(void){
     DWORD flags = TH32CS_SNAPPROCESS;
     DWORD init_pid = 0;
     PROCESSENTRY32W struct_process;
+    char caminho[] = "C:\\Users\\KingF\\OneDrive\\Área de Trabalho\\aff, meo2\\ShellCode_loader\\Struct_PE.c";
+    DWORD Tipo_aloc = MEM_COMMIT;
+    DWORD Protecao = PAGE_READWRITE;
 
     HANDLE criacao = CreateToolhelp32Snapshot(flags, init_pid);
 
@@ -48,7 +51,13 @@ void sla_fc(void){
             }else{
                 printf("abertura feita \n");
 
-                VirtualAllocEx(Abr_proc,NULL,  );
+                LPVOID Aloca_mem = VirtualAllocEx(Abr_proc,NULL, sizeof(caminho), Tipo_aloc, Protecao);
+
+                if (Aloca_mem == NULL){
+                    printf("Aconteceu um erro %lu \n", GetLastError());
+                }else{
+                    printf("Tduo certo \n");
+                }
             }
         
         }
