@@ -7,7 +7,7 @@
 #include <tlhelp32.h>
 
 
-void sla_fc(void){
+int main(void){
     DWORD permissao = PROCESS_VM_OPERATION | PROCESS_VM_WRITE | PROCESS_VM_READ;
     DWORD flags = TH32CS_SNAPPROCESS;
     DWORD init_pid = 0;
@@ -15,6 +15,12 @@ void sla_fc(void){
     char caminho[] = "C:\\Users\\KingF\\OneDrive\\Área de Trabalho\\aff, meo2\\ShellCode_loader\\Struct_PE.c";
     DWORD Tipo_aloc = MEM_COMMIT;
     DWORD Protecao = PAGE_READWRITE;
+    LPCVOID ptr_char = &caminho;
+    SIZE_T Tanto_mem = 64;
+
+    void *init_proc;
+
+    
 
     HANDLE criacao = CreateToolhelp32Snapshot(flags, init_pid);
 
@@ -58,7 +64,13 @@ void sla_fc(void){
                 }else{
                     printf("Tduo certo \n");
 
-                    BOOL Escreve_proc = WriteProcessMemory(permissao, )
+                    BOOL Escreve_proc = WriteProcessMemory(Abr_proc, Aloca_mem, ptr_char, Tanto_mem, NULL);
+
+                    if (Escreve_proc == 0){
+                        printf("Houve um erro na hora %lu \n", GetLastError());
+                    }else{
+                        printf("certo \n");
+                    }
                 }
             }
         
