@@ -57,6 +57,8 @@ void sla_fc(void){
                     printf("Aconteceu um erro %lu \n", GetLastError());
                 }else{
                     printf("Tduo certo \n");
+
+                    BOOL Escreve_proc = WriteProcessMemory(permissao, )
                 }
             }
         
