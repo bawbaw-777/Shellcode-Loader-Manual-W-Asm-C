@@ -20,7 +20,9 @@ int main(void){
 
     void *init_proc;
 
-    
+    init_proc = memset(&struct_process, 0, sizeof(PROCESSENTRY32W));
+
+    struct_process.dwSize = sizeof(PROCESSENTRY32W);
 
     HANDLE criacao = CreateToolhelp32Snapshot(flags, init_pid);
 
@@ -42,9 +44,9 @@ int main(void){
 
                     init_pid = pid;
 
-                    printf("este é o PID atual -- %lu \n", init_pid);
+                    printf("este e o PID atual --  %lu -- nome: %ls \n", init_pid, struct_process.szExeFile);
                 }else{
-                    printf("Este é o ultimo PID %lu \n", init_pid);
+                    printf("Este e o ultimo PID %lu -- nome: %ls \n", init_pid, struct_process);
                     break;
                     
                 }
