@@ -45,6 +45,8 @@ int main(void){
                     init_pid = pid;
 
                     printf("este e o PID atual --  %lu -- nome: %ls \n", init_pid, struct_process.szExeFile);
+
+                    if (struct_process.szExeFile == "WinExec.exe")
                 }else{
                     printf("Este e o ultimo PID %lu -- nome: %ls \n", init_pid, struct_process);
                     break;
@@ -72,6 +74,8 @@ int main(void){
                         printf("Houve um erro na hora %lu \n", GetLastError());
                     }else{
                         printf("certo \n");
+
+                        CreateRemoteThread(Abr_proc, NULL, 0, (LPSECURITY_ATTRIBUTES)LoadLibraryA, Aloca_mem, 0, init_pid)
                     }
                 }
             }
