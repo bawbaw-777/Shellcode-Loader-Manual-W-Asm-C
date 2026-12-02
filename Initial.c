@@ -80,7 +80,11 @@ int main(void){
 
                         HANDLE Thread_remota = CreateRemoteThread(Abr_proc, NULL, 0, (LPSECURITY_ATTRIBUTES)LoadLibraryA, Aloca_mem, 0, init_pid);
 
-                        
+                        if (Thread_remota == NULL){
+                            printf("Houve um erro %lu \n", GetLastError());
+                        }else{
+                            printf("tdo certo \n");
+                        }
 
                     
                     }
