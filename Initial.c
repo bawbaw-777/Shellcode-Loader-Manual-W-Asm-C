@@ -85,8 +85,8 @@ int main(void){
                         }else{
                             printf("tdo certo \n");
                         }
-
-                    
+                            return 0;
+                            
                     }
                 }
             }
