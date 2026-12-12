@@ -62,8 +62,9 @@ start:
 
                 sub rsp, 40
 
-                push 0x6578652e
-                push 0x636c6163
+                push 0x00657865
+                push 0x2e646170
+                push 0x65746f6e
 
                 mov rcx, rsp
                 xor rdx, rdx
