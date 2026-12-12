@@ -26,4 +26,6 @@
 
     C 
     Assembly
-    
+    Windows.h
+    tlhelp32.h
+    Libs padrão C
