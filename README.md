@@ -11,4 +11,19 @@
 
 ## O QUE ESTE CODIGO FAZ 
 
-    O primeiro passo Deste codigo é acessar as estrutura TEB E PEB 
+    Este codigo acessa estruturas como TEB e PEB e vai navegando entre eles até chegar no seu objetivo final que é basicamente fazer o Notepad.exe carregar.
+
+## COMO  RODA-LO
+
+    Clone este codigo em sua maquina e abra seu bloco de notas.
+
+## O QUE ACONTECERÁ
+
+    O esperado é o programa fechar o bloco de otas sozinho. 
+    isso significa que a injeção ocorreu como esperado
+
+## TECNOLOGIAS UTILIZADAS
+
+    C 
+    Assembly
+    
