@@ -18,7 +18,6 @@ int main(void){
     LPCVOID ptr_char = shellcode;
     BOOL achou_processo = FALSE;
 
-
     void *init_proc;
 
     init_proc = memset(&struct_process, 0, sizeof(PROCESSENTRY32W));
