@@ -47,12 +47,12 @@ int main(void){
 
                     printf("este e o PID atual --  %lu -- nome: %ls \n", init_pid, struct_process.szExeFile);
 
-                    if (wcscmp(struct_process.szExeFile, L"WinExec.exe") == 0){
+                    if (wcscmp(struct_process.szExeFile, L"Notepad.exe") == 0){
                         printf("Opa \n");
                         achou_processo = TRUE;
                         break;
                     }
-
+                    
                 }else{
                     printf("Este e o ultimo PID %lu -- nome: %ls \n", init_pid, struct_process.szExeFile);
                     break;
@@ -64,7 +64,7 @@ int main(void){
             CloseHandle(criacao);
 
             if (achou_processo == FALSE){
-                printf("Nao existe winexec \n");
+                printf("Nao existe notepad \n");
                 return 1;
             }
 
